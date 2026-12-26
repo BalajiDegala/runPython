@@ -35,12 +35,12 @@ nav .links a:hover{color:var(--ink)}
 @media(max-width:560px){nav .links a:not(.btn){display:none}}
 </style>
 <nav>
-  <a class="logo" href="#top"><i></i>RUN<small>Read · Upgrade · Navigate</small></a>
+  <a class="logo" href="/"><i></i>RUN<small>Read · Upgrade · Navigate</small></a>
   <div class="links">
     <a href="#how">How it works</a>
-    <a href="#course">Explore</a>
-    <a href="#me" class="acct" id="acctBtn" aria-label="My progress"><span class="acct-i" id="acctI"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="acct-t">My progress</span></a>
-    <a class="btn go" href="#l1-1" style="min-height:40px;padding:0 16px">Jump in</a>
+    <a href="/course">Explore</a>
+    <a href="/progress" class="acct" id="acctBtn" aria-label="My progress"><span class="acct-i" id="acctI"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="acct-t">My progress</span></a>
+    <a class="btn go" href="/lesson/l1-1" style="min-height:40px;padding:0 16px">Jump in</a>
   </div>
 </nav>
 
@@ -63,8 +63,8 @@ nav .links a:hover{color:var(--ink)}
     <h1>Learn Python by watching it <em>run.</em></h1>
     <p>See every line of code as a node, and watch your data flow through it. From your very first line to building VFX pipeline tools.</p>
     <div class="cta">
-      <a class="btn go" href="#l1-1">Jump in</a>
-      <a class="btn" href="#course">Explore the map</a>
+      <a class="btn go" href="/lesson/l1-1">Jump in</a>
+      <a class="btn" href="/course">Explore the map</a>
     </div>
     <div class="facts">
       <span><b>R · U · N</b>Read · Upgrade · Navigate</span>
@@ -344,7 +344,7 @@ nav .links a:hover{color:var(--ink)}
 <section class="band" id="lesson">
   <div class="wrap">
     <div class="lnav">
-      <a class="btn" href="#course"><span class="lbl-l">Back to the map</span><span class="lbl-s">Map</span></a>
+      <a class="btn" href="/course"><span class="lbl-l">Back to the map</span><span class="lbl-s">Map</span></a>
       <span class="spacer"></span>
       <a class="btn" id="prevL" href="#" aria-label="Previous topic">&larr; <span class="hide-s">Previous</span></a>
       <a class="btn" id="nextL" href="#" aria-label="Next topic"><span id="nextT">Next</span> &rarr;</a>
@@ -360,7 +360,7 @@ nav .links a:hover{color:var(--ink)}
     <div class="soon" id="soon" hidden>
       <h3>This page is being written</h3>
       <p id="soonText"></p>
-      <div class="next" style="justify-content:flex-start"><a class="btn go" href="#l1-1">Open the first page</a><a class="btn" href="#course">Back to the map</a></div>
+      <div class="next" style="justify-content:flex-start"><a class="btn go" href="/lesson/l1-1">Open the first page</a><a class="btn" href="/course">Back to the map</a></div>
     </div>
     <div id="lbody">
     <div class="tabs" role="tablist" id="tabs">
@@ -513,25 +513,18 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;fl
 </section>
 
 <footer class="band" style="padding-block:32px">
-  <a class="logo" href="#top"><i></i>RUN</a>
+  <a class="logo" href="/"><i></i>RUN</a>
   <span>Ramana load ethali ra · Read · Upgrade · Navigate</span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// ===== Multi-page route handler (new paths redirect to hash for backward compatibility) =====
-(function() {
-  const path = location.pathname;
-  // Handle /lesson/:id -> /#id
-  if (path.startsWith('/lesson/')) {
-    const id = path.split('/')[2];
-    if (id) { location.replace('/#' + id); return; }
-  }
-  // Handle /course -> /#course
-  if (path === '/course') { location.replace('/#course'); return; }
-  // Handle /progress -> /#me
-  if (path === '/progress') { location.replace('/#me'); return; }
-})();
+// Check for lesson mode (hide other sections)
+const lessonMode = new URLSearchParams(location.search).get('lesson');
+if (lessonMode) {
+  document.querySelectorAll('#top, #how, #course, #me, footer').forEach(el => el && (el.style.display = 'none'));
+  document.querySelector('nav .links a[href="#how"]')?.remove();
+}
 </script>
 <script>
 {
@@ -8503,7 +8496,7 @@ const drawMap = cur => {
   $('levels').innerHTML = levels.map((l, i) => `
     <details class="lv" ${i === curLv || matchMedia('(min-width:601px)').matches ? 'open' : ''}>
       <summary><span class="k">${i + 1}</span><span><h3>${esc(l[0])}</h3><p>${esc(l[1])} · ${l[2].length} topics</p></span></summary>
-      <ol>${all.filter(x => x.lv === i).map(x => `<li><a href="#${x.id}" class="${x.id === cur ? 'cur' : ''} ${LESSONS[x.id] && doneOf(x.id).length === 4 ? 'fin' : ''} ${/^Project/.test(x.t) ? 'proj' : ''}">${x.n}. ${esc(x.t)}</a></li>`).join('')}</ol>
+      <ol>${all.filter(x => x.lv === i).map(x => `<li><a href="/lesson/${x.id}" class="${x.id === cur ? 'cur' : ''} ${LESSONS[x.id] && doneOf(x.id).length === 4 ? 'fin' : ''} ${/^Project/.test(x.t) ? 'proj' : ''}">${x.n}. ${esc(x.t)}</a></li>`).join('')}</ol>
     </details>`).join('');
 };
 
@@ -8521,8 +8514,8 @@ const route = (scroll = true) => {
   $('soonText').textContent = `"${L.t}" will follow the same see, play, read and write steps as everything else on RUN.`;
   if (built && L.id !== curId || built && !panes[0].innerHTML) { curId = L.id; renderLesson(); show(store.get('run.tab.' + curId, 0)) }
   const p = all[k - 1], n = all[k + 1];
-  $('prevL').href = p ? '#' + p.id : '#'; $('prevL').setAttribute('aria-disabled', !p);
-  $('nextL').href = n ? '#' + n.id : '#'; $('nextL').setAttribute('aria-disabled', !n);
+  $('prevL').href = p ? '/lesson/' + p.id : '#'; $('prevL').setAttribute('aria-disabled', !p);
+  $('nextL').href = n ? '/lesson/' + n.id : '#'; $('nextL').setAttribute('aria-disabled', !n);
   $('nextT').textContent = n ? `Next: ${n.t}` : 'Next';
   drawMap(L.id);
   if (isLesson) { store.set('run.last', L.id); if (scroll) $('lesson').scrollIntoView() }
@@ -8555,10 +8548,10 @@ const ME = (() => {
     $('meQuiz').textContent = right; $('meQuizOf').textContent = `of ${quizTotal()} quiz answers right`;
     $('meParts').innerHTML = levels.map((l, i) => { const xs = all.filter(x => x.lv === i), d = xs.filter(x => isDone(x.id)).length;
       const first = xs.find(x => !isDone(x.id)) || xs[0];
-      return `<a class="me-part" href="#${first.id}"><span class="nm">${i + 1}. ${esc(l[0])}</span><span class="ct">${d}/${xs.length}</span><span class="me-bar"><i style="width:${(100 * d / xs.length).toFixed(1)}%"></i></span></a>` }).join('');
+      return `<a class="me-part" href="/lesson/${first.id}"><span class="nm">${i + 1}. ${esc(l[0])}</span><span class="ct">${d}/${xs.length}</span><span class="me-bar"><i style="width:${(100 * d / xs.length).toFixed(1)}%"></i></span></a>` }).join('');
     const last = all.find(x => x.id === store.get('run.last', null)), next = all.find(x => !isDone(x.id));
-    $('meNext').innerHTML = (last ? `<a class="btn go" href="#${last.id}">Continue: ${esc(last.t)}</a>` : `<a class="btn go" href="#l1-1">Jump in</a>`) +
-      (next && (!last || next.id !== last.id) ? `<a class="btn" href="#${next.id}">Next unfinished: ${esc(next.t)}</a>` : '') +
+    $('meNext').innerHTML = (last ? `<a class="btn go" href="/lesson/${last.id}">Continue: ${esc(last.t)}</a>` : `<a class="btn go" href="/lesson/l1-1">Jump in</a>`) +
+      (next && (!last || next.id !== last.id) ? `<a class="btn" href="/lesson/${next.id}">Next unfinished: ${esc(next.t)}</a>` : '') +
       (!next ? `<span class="me-msg">Every topic done. Ramana load ethali ra!</span>` : '');
     $('meSub').textContent = user ? `Signed in, so your progress is saved to your account${syncState ? ' · ' + syncState : ''}.` : 'Everything you finish is saved on this device.';
     paintAcctBtn();

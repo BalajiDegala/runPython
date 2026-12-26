@@ -4,116 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lesson - RUN: Python</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/shared.css">
-<link rel="stylesheet" href="/css/lesson.css">
+<script>
+// Get lesson ID from URL and redirect to main app with lesson mode
+const pathParts = location.pathname.split('/');
+const lessonId = pathParts[pathParts.length - 1] || 'l1-1';
+// Redirect to main app with lesson parameter (hides other sections)
+location.replace('/?lesson=' + lessonId + '#' + lessonId);
+</script>
 </head>
 <body>
-<nav>
-  <a class="logo" href="/"><i></i>RUN<small>Read · Upgrade · Navigate</small></a>
-  <div class="links">
-    <a href="/course">Explore</a>
-    <a href="/progress" class="acct" id="acctBtn" aria-label="My progress">
-      <span class="acct-i" id="acctI">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>
-        </svg>
-      </span>
-      <span class="acct-t">My progress</span>
-    </a>
-    <a class="btn go" href="/lesson/l1-1" style="min-height:40px;padding:0 16px">Jump in</a>
-  </div>
-</nav>
-
-<section class="band" id="lesson">
-  <div class="wrap">
-    <div class="lnav">
-      <a class="btn" href="/course"><span class="lbl-l">Back to the map</span><span class="lbl-s">Map</span></a>
-      <span class="spacer"></span>
-      <a class="btn" id="prevL" href="#" aria-label="Previous topic">&larr; <span class="hide-s">Previous</span></a>
-      <a class="btn" id="nextL" href="#" aria-label="Next topic"><span id="nextT">Next</span> &rarr;</a>
-    </div>
-    <div class="lhead">
-      <div>
-        <div class="crumb" id="lCrumb">Loading...</div>
-        <h2 id="lTitle">Loading lesson...</h2>
-        <p class="sub" id="lSub"></p>
-      </div>
-      <div class="mono" id="prog" style="color:var(--mute)"></div>
-    </div>
-    <div class="pane on" id="loading" style="margin-top:24px">
-      <div style="display:flex;align-items:center;gap:12px">
-        <svg width="24" height="24" viewBox="0 0 24 24" style="animation:spin 1s linear infinite">
-          <circle cx="12" cy="12" r="10" fill="none" stroke="var(--line)" stroke-width="3"/>
-          <path d="M12 2a10 10 0 0 1 10 10" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-        <span>Loading interactive lesson...</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="band" style="padding-block:32px">
-  <a class="logo" href="/"><i></i>RUN</a>
-  <span>Ramana load ethali ra · Read · Upgrade · Navigate</span>
-</footer>
-
-<style>
-@keyframes spin { to { transform: rotate(360deg) } }
-</style>
-
-<script src="/js/shared.js"></script>
-<script>
-(async function() {
-  // Get lesson ID from URL
-  const pathParts = location.pathname.split('/');
-  const lessonId = pathParts[pathParts.length - 1] || 'l1-1';
-
-  // Load course data
-  const data = await loadCourseData();
-  const all = allLessons;
-
-  // Find current lesson
-  const lessonIdx = all.findIndex(x => x.id === lessonId);
-  const L = all[lessonIdx];
-
-  if (!L) {
-    location.href = '/course';
-    return;
-  }
-
-  // Update page title and header
-  document.title = `${L.t} - RUN: Python`;
-  $('lCrumb').textContent = `Part ${L.lv + 1} · ${L.lvName} · ${L.n} of ${L.total}`;
-  $('lTitle').textContent = L.t;
-  $('lSub').textContent = `Part of ${L.lvName}: ${data.levels[L.lv].description.toLowerCase()}.`;
-
-  // Update progress
-  const done = doneOf(L.id);
-  $('prog').textContent = `${done.length} of 4 steps done`;
-
-  // Update navigation
-  const prev = all[lessonIdx - 1];
-  const next = all[lessonIdx + 1];
-  $('prevL').href = prev ? `/lesson/${prev.id}` : '#';
-  $('prevL').setAttribute('aria-disabled', !prev);
-  $('nextL').href = next ? `/lesson/${next.id}` : '#';
-  $('nextL').setAttribute('aria-disabled', !next);
-  $('nextT').textContent = next ? `Next: ${next.t}` : 'Next';
-
-  // Store last visited lesson
-  store.set('run.last', L.id);
-
-  // Start auth
-  ME.start();
-
-  // Redirect to main app after a brief delay to show loading state
-  setTimeout(() => {
-    location.replace('/#' + lessonId);
-  }, 300);
-})();
-</script>
+<p>Loading lesson...</p>
 </body>
 </html>
