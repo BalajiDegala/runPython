@@ -1,0 +1,206 @@
+/* RUN: Python - Lesson Page Styles */
+
+#lesson { background: var(--deep) }
+
+/* ===== Lesson Navigation ===== */
+.lnav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px }
+.lnav .spacer { flex: 1 }
+.lnav .btn[aria-disabled=true] { opacity: .35; pointer-events: none }
+
+/* ===== Lesson Header ===== */
+.lhead { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap }
+.lhead .crumb { color: var(--hot); font-weight: 600; margin-bottom: 10px }
+
+/* ===== Tabs ===== */
+.tabs { --tabn: 4 }
+.tabs { display: flex; gap: 8px; margin: 28px 0 20px; overflow-x: auto; padding-bottom: 4px }
+.tabs button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--mute);
+  font: 600 15px Inter;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tabs button[aria-selected=true] { background: var(--ink); color: var(--deep); border-color: var(--ink) }
+.tabs button.done::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint) }
+.tabs .tdeep { border-style: dashed }
+
+/* ===== Panes ===== */
+.pane { display: none; border-radius: 20px; background: var(--panel); border: 1px solid var(--line); padding: clamp(18px, 3vw, 36px) }
+.pane.on { display: block }
+.pane h3 { font-size: 26px; margin-bottom: 8px }
+.pane > p { color: var(--mute); margin: 0 0 22px; max-width: 62ch }
+
+/* ===== Soon Placeholder ===== */
+.soon { margin-top: 28px; padding: clamp(18px, 3vw, 36px); border-radius: 20px; background: var(--panel); border: 1px dashed var(--line) }
+.soon h3 { font-size: 26px; margin-bottom: 8px }
+.soon p { color: var(--mute); max-width: 62ch }
+
+/* ===== Next Button ===== */
+.next { display: flex; justify-content: flex-end; margin-top: 24px; gap: 12px; flex-wrap: wrap }
+
+/* ===== Note Box ===== */
+.note { margin-top: 18px; padding: 14px 18px; border-radius: 12px; background: var(--deep); border: 1px solid var(--line); color: var(--mute) }
+.note b { color: var(--ink) }
+
+/* ===== Graph/Node Styles ===== */
+.graph { display: flex; align-items: center; gap: 0; padding: 20px; border-radius: 16px; background: var(--deep); border: 1px solid var(--line); overflow-x: auto }
+.node { flex: 1 1 0; min-width: 150px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); transition: border-color .3s, box-shadow .3s }
+.node header { padding: 8px 12px; border-bottom: 1px solid var(--line); font: 600 13px Inter; color: var(--mute); display: flex; justify-content: space-between }
+.node header span { color: var(--hot) }
+.node .body { padding: 12px; font-family: "JetBrains Mono", monospace; font-size: 15px }
+.node input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  color: var(--mint);
+  font: 16px "JetBrains Mono", monospace;
+}
+.node label { display: block; font: 13px Inter, sans-serif; color: var(--mute); margin: 0 0 6px }
+.node input + label, .node select + label { margin-top: 10px }
+.node select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  color: var(--mint);
+  font: 16px "JetBrains Mono", monospace;
+}
+.node.lit { border-color: var(--hot); box-shadow: 0 0 0 1px var(--hot), 0 0 24px rgba(255, 107, 74, .25) }
+
+/* ===== Wire Animation ===== */
+.wire { flex: 0 0 48px; height: 3px; background: var(--line); position: relative }
+.wire i { position: absolute; left: 0; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 12px var(--hot); opacity: 0 }
+.wire.go i { animation: wire .5s forwards linear }
+@keyframes wire { 0% { opacity: 1; left: 0 } 100% { opacity: 1; left: 100% } }
+
+/* ===== Screen Output ===== */
+.screen { min-height: 44px; padding: 10px; border-radius: 8px; background: #05090a; color: var(--mint); white-space: pre-wrap; overflow-wrap: anywhere }
+.screen.bad, .screen .err { color: #ffb39e }
+.pv { color: var(--mint) }
+.pv:not(:first-child) { margin-top: 10px }
+
+/* ===== Code Block ===== */
+.code { border-radius: 16px; background: #05090a; border: 1px solid var(--line); overflow: hidden }
+.code .top { display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); color: var(--mute); font-size: 13px }
+.code button.copy { min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--mute); cursor: pointer; font: 13px Inter }
+
+/* ===== Code Lines ===== */
+.line { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding: 10px 0; font: 16px/1.6 "JetBrains Mono", monospace; cursor: pointer; border-left: 3px solid transparent }
+.line .no { color: #4d6560; text-align: right; padding-right: 14px }
+.line.lit { background: rgba(255, 107, 74, .1); border-left-color: var(--hot) }
+.line code { white-space: pre-wrap }
+
+/* ===== Syntax Highlighting ===== */
+.s { color: var(--mint) }
+.f { color: #ffb39e }
+.v { color: #e8f1ee }
+.n { color: #c9a7ff }
+.k { color: #ff8f75; font-weight: 600 }
+
+/* ===== Memory Panel ===== */
+.mem { border-radius: 16px; background: var(--deep); border: 1px solid var(--line); padding: 18px }
+.mem h4 { margin: 0 0 12px; font: 600 15px Inter; color: var(--mute) }
+.slot { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 10px; background: var(--panel); font-family: "JetBrains Mono", monospace; margin-bottom: 10px }
+.slot .tagv { color: var(--hot) }
+.explain { margin-top: 14px; color: var(--mute); min-height: 3.2em }
+
+/* ===== Read Panel Layout ===== */
+.read { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px }
+@media (max-width: 760px) { .read { grid-template-columns: 1fr } }
+
+/* ===== Write Panel Layout ===== */
+.write { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px }
+@media (max-width: 760px) { .write { grid-template-columns: 1fr } }
+.write.wide { grid-template-columns: 1fr }
+.wl { min-width: 0; display: flex; flex-direction: column; gap: 16px }
+.edtools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap }
+
+/* ===== Task Box ===== */
+.task { padding: 18px; border-radius: 16px; background: var(--deep); border: 1px solid var(--line) }
+.task h4 { margin: 0 0 8px; font: 700 18px "Space Grotesk" }
+.task ul { margin: 8px 0 0; padding-left: 20px; color: var(--mute) }
+.task li.ok { color: var(--mint) }
+.task li.ok::marker { content: "✓  " }
+
+/* ===== Editor ===== */
+textarea#ed {
+  width: 100%;
+  min-height: 220px;
+  field-sizing: content;
+  padding: 16px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: #05090a;
+  color: var(--ink);
+  font: 16px/1.6 "JetBrains Mono", monospace;
+  resize: vertical;
+  tab-size: 4;
+}
+#console {
+  min-height: 96px;
+  margin: 0;
+  padding: 14px 16px;
+  background: #05090a;
+  border-top: 1px solid var(--line);
+  color: var(--mint);
+  font: 15px/1.5 "JetBrains Mono", monospace;
+  white-space: pre-wrap;
+}
+#console .err { color: #ffb39e }
+.status { font-size: 14px; color: var(--mute) }
+
+/* ===== Win Message ===== */
+.win { display: none; margin-top: 18px; padding: 18px 20px; border-radius: 16px; background: var(--mint); color: #06231b }
+.win.on { display: block }
+.win b { font: 700 20px "Space Grotesk" }
+
+/* ===== Mobile Responsive ===== */
+@media (max-width: 600px) {
+  .hide-s { display: none }
+  .lnav { margin-bottom: 18px; gap: 8px }
+  .lnav .btn { min-height: 44px; padding: 0 14px; font-size: 15px }
+  #nextT { max-width: 7.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  #lesson.band { padding-inline: 12px }
+  .pane { padding: 18px 14px; border-radius: 16px }
+  .pane h3 { font-size: 22px }
+  .pane > p { margin-bottom: 16px }
+  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 18px 0 14px; overflow: visible }
+  .tabs button { padding: 0 4px; justify-content: center; font-size: 14px; border-radius: 12px; min-height: 48px }
+  .tabs .num { display: none }
+  .tabs .tdeep { grid-column: span var(--xs, 12) }
+  .graph { padding: 12px; gap: 0 }
+  .next { position: sticky; bottom: 10px; z-index: 5; background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(6px); padding: 8px; margin: 16px -8px 0; border-radius: 999px }
+  .next .btn { flex: 1 1 0; padding: 0 12px }
+  .code .top { padding: 8px 12px }
+  textarea#ed { padding: 12px; font-size: 15px }
+  #console { padding: 12px }
+}
+
+.lbl-s { display: none }
+@media (max-width: 600px) {
+  .lbl-l { display: none }
+  .lbl-s { display: inline }
+}
+
+/* ===== Vertical Wire (mobile) ===== */
+@media (max-width: 760px) {
+  .graph { flex-direction: column; align-items: stretch }
+  .node { min-width: 0 }
+  .wire { flex: 0 0 36px; width: 3px; height: auto; align-self: center }
+  .wire.go i { animation-name: wirev }
+  @keyframes wirev { 0% { opacity: 1; top: 0 } 100% { opacity: 1; top: 100% } }
+  .wire i { left: 50%; top: 0; margin: -6px 0 0 -6px }
+}

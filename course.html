@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Map - RUN: Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/shared.css">
+<style>
+.levels { margin-top: 36px; display: grid; gap: 10px }
+.lv { padding: 20px 22px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line) }
+.lv summary { display: flex; gap: 20px; align-items: center; cursor: pointer; list-style: none; min-height: 44px }
+.lv summary::-webkit-details-marker { display: none }
+.lv summary::after { content: "+"; margin-left: auto; font: 500 26px Inter; color: var(--mute) }
+.lv[open] summary::after { content: "\2212" }
+.lv ol { padding-left: 76px !important }
+.lv .k { font: 700 30px "Space Grotesk"; color: var(--hot); width: 56px; flex: none }
+.lv h3 { font-size: 21px }
+.lv p { margin: 4px 0 0; color: var(--mute); font-size: 15px }
+.lv ol { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px }
+.lv ol a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--deep); text-decoration: none; font-size: 15px }
+.lv ol a:hover { border-color: var(--mint) }
+.lv ol a.cur { border-color: var(--hot); color: var(--hot) }
+.lv ol a.fin::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint) }
+.lv ol a.proj { border-style: dashed }
+@media (max-width: 600px) {
+  .lv { padding: 14px 16px }
+  .lv summary { gap: 14px }
+  .lv .k { width: 28px; font-size: 24px }
+  .lv h3 { font-size: 19px }
+  .lv p { font-size: 14px }
+  .lv ol { padding-left: 0 !important; margin-top: 14px }
+  .lv ol a { font-size: 14px; min-height: 42px }
+  .band { padding-inline: 12px }
+}
+</style>
+</head>
+<body>
+<nav></nav>
+
+<section class="band" id="course">
+  <div class="wrap">
+    <h2>Everything on one map</h2>
+    <p class="sub">Nothing is locked and there is no order you have to follow. Open whatever catches your eye.</p>
+    <div class="levels" id="levels"></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:32px">
+  <a class="logo" href="/"><i></i>RUN</a>
+  <span>Ramana load ethali ra · Read · Upgrade · Navigate</span>
+</footer>
+
+<script>
+// During transition: redirect to main app with hash routing
+location.replace('/#course');
+</script>
+</body>
+</html>

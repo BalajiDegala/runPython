@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Progress - RUN: Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/shared.css">
+<style>
+.me-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; margin-top: 28px }
+@media (max-width: 900px) { .me-grid { grid-template-columns: 1fr } }
+.me-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 22px }
+.me-card h3 { font-size: 20px; margin: 0 0 6px }
+.me-card p { color: var(--mute); margin: 0 0 14px; font-size: 15.5px; line-height: 1.55 }
+.me-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap }
+.me-big b { font: 700 clamp(44px, 7vw, 64px) "Space Grotesk", sans-serif; color: var(--ink); line-height: 1 }
+.me-big span { color: var(--mute); font-size: 17px }
+.me-bar { height: 10px; border-radius: 99px; background: var(--deep); border: 1px solid var(--line); overflow: hidden; margin: 14px 0 4px }
+.me-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--hot), #ffb07a); border-radius: 99px; transition: width .6s }
+.me-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px }
+.me-stats div { background: var(--deep); border: 1px solid var(--line); border-radius: 12px; padding: 12px }
+.me-stats b { display: block; font: 700 22px "Space Grotesk", sans-serif }
+.me-stats span { color: var(--mute); font-size: 13px }
+.me-parts { display: grid; gap: 12px; margin-top: 6px }
+.me-part { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; text-decoration: none; color: inherit }
+.me-part .nm { font-weight: 600 }
+.me-part .ct { color: var(--mute); font-size: 14px; font-family: "JetBrains Mono", monospace }
+.me-part .me-bar { grid-column: 1 / -1; margin: 2px 0 0; height: 8px }
+.me-part .me-bar i { background: var(--mint) }
+.me-next { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px }
+.me-form { display: grid; gap: 10px }
+.me-form input { min-height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--deep); color: var(--ink); padding: 0 14px; font: 16px Inter, sans-serif }
+.btn.google { display: inline-flex; align-items: center; justify-content: center; gap: 10px }
+.btn.google svg { width: 18px; height: 18px }
+.me-or { display: flex; align-items: center; gap: 10px; color: var(--mute); font-size: 13px }
+.me-or::before, .me-or::after { content: ""; flex: 1; height: 1px; background: var(--line) }
+.me-msg { font-size: 14.5px; color: var(--mint); min-height: 1em; margin: 4px 0 0 }
+.me-msg.err { color: #ff9f8a }
+.me-who { display: flex; align-items: center; gap: 12px; margin-bottom: 12px }
+.me-who .acct-i { width: 44px; height: 44px; font-size: 19px; background: var(--mint); color: #06110e; border-color: var(--mint) }
+.me-who b { display: block; overflow-wrap: anywhere }
+.me-who span { color: var(--mute); font-size: 14px }
+</style>
+</head>
+<body>
+<nav></nav>
+
+<section class="band" id="me">
+  <div class="wrap">
+    <h2>My progress</h2>
+    <p class="sub" id="meSub">Everything you finish is saved on this device.</p>
+    <div class="me-grid">
+      <div class="me-card">
+        <div class="me-big"><b id="meDone">0</b><span id="meOf">of 52 topics done</span></div>
+        <div class="me-bar"><i id="meBar" style="width:0"></i></div>
+        <div class="me-stats">
+          <div><b id="meSteps">0</b><span>steps done</span></div>
+          <div><b id="mePrac">0</b><span id="mePracOf">exercises solved</span></div>
+          <div><b id="meQuiz">0</b><span id="meQuizOf">quiz answers right</span></div>
+        </div>
+        <div class="me-next" id="meNext"></div>
+        <h3 style="margin-top:22px">By part</h3>
+        <div class="me-parts" id="meParts"></div>
+      </div>
+      <div class="me-card" id="meAcct">
+        <h3>Keep it on every device</h3>
+        <p>RUN works without an account. Sign in only if you want your progress to follow you to your phone, laptop or anywhere else.</p>
+        <p id="meOff">Sign-in is switched on when RUN runs on its own website.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:32px">
+  <a class="logo" href="/"><i></i>RUN</a>
+  <span>Ramana load ethali ra · Read · Upgrade · Navigate</span>
+</footer>
+
+<script>
+// During transition: redirect to main app with hash routing
+location.replace('/#me');
+</script>
+</body>
+</html>

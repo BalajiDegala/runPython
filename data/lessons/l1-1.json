@@ -1,0 +1,137 @@
+{
+  "id": "l1-1",
+  "title": "Boxes with names",
+  "sub": "Your first program: store a value in a variable, then print it.",
+  "see": {
+    "title": "A variable is a box with a name on it",
+    "text": "You put a value inside the box. Later you ask for the box by its name, and Python hands you what's inside.",
+    "m": {
+      "chips": ["\"Ana\""],
+      "label": "name",
+      "out": ["Hello,", "Ana"]
+    },
+    "points": [
+      "<b>Make a box</b> and write a label on it: <code>name</code>",
+      "<b>Put a value in it:</b> the text <code>\"Ana\"</code>",
+      "<b>Ask for it by name</b> and send it to the screen with <code>print</code>"
+    ]
+  },
+  "play": {
+    "title": "Change the value, then run it",
+    "text": "Each box below is a node. Type any name in the first node and press Run. Watch the value travel through the wires to the screen.",
+    "inputs": [
+      { "k": "name", "label": "Your text", "v": "Ana" }
+    ],
+    "nodes": [
+      { "h": "Text value", "tag": "input", "ins": ["name"] },
+      { "h": "Variable", "tag": "box", "idle": "name = ?" },
+      { "h": "print()", "tag": "action", "idle": "print(\"Hello,\", name)" },
+      { "h": "Screen", "tag": "output" }
+    ]
+  },
+  "read": {
+    "codeTemplate": "basic-variable-print",
+    "stepsTemplate": "basic-variable-print"
+  },
+  "write": {
+    "title": "Your turn: write it yourself",
+    "file": "my_first_program.py",
+    "starter": "# 1. Type your city between the quotes\ncity = \"\"\n\n# 2. Print a sentence that uses it\n# like: print(\"I live in\", city)\n",
+    "task": "Make a variable called <code>city</code>, then print a sentence that uses it, like <code>I live in Sydney</code>.",
+    "checks": [
+      ["Create a variable named <code>city</code>", "city in vars"],
+      ["Put some text in it", "vars.city?.t === 'str' && vars.city.v.trim() !== ''"],
+      ["Print a sentence that includes it", "vars.city?.t === 'str' && vars.city.v.trim() !== '' && printed.includes(vars.city.v.trim())"]
+    ],
+    "hint": "Text goes inside quotes: <code>city = \"Sydney\"</code>. Then use <code>print(\"I live in\", city)</code>.",
+    "win": "You stored a value and used it. That's the heart of every program you'll ever write."
+  },
+  "notes": {
+    "why": "<p>A <b>variable</b> is a name that points at a value. When you write <code>city = \"Sydney\"</code>, Python makes the text <code>\"Sydney\"</code>, then sticks the label <code>city</code> on it. Later, whenever you write <code>city</code>, Python looks up the label and uses the value.</p>\n<p>The <code>=</code> sign does <b>not</b> mean \"equals\" like in maths. It means \"store the value on the right under the name on the left\". That is why <code>frames = frames + 1</code> makes sense in Python: work out the right side first, then store the answer back in <code>frames</code>.</p>\n<p>Python runs your file <b>from top to bottom, one line at a time</b>. A variable only exists after the line that creates it has run. Use it before that line, and Python stops with a <code>NameError</code>.</p>\n<p><code>print()</code> shows values on screen. Give it several values separated by commas and it puts a space between each one.</p>",
+    "mist": [
+      ["print(City)", "print(city)", "Names are case-sensitive. <code>City</code> and <code>city</code> are two different names, so Python says <code>NameError: name 'City' is not defined</code>."],
+      ["print(shot)\nshot = \"sh010\"", "shot = \"sh010\"\nprint(shot)", "Python runs top to bottom. Create the variable first, then use it."],
+      ["print(\"city\")", "print(city)", "Quotes make text. <code>\"city\"</code> prints the word city; <code>city</code> without quotes prints what is stored in it."],
+      ["shot name = \"sh010\"", "shot_name = \"sh010\"", "Names cannot contain spaces. Join words with underscores."]
+    ],
+    "vfx": "<p>Every pipeline script starts by storing things in variables: the show name, the shot, the frame range, the artist, the path to the renders. Good names like <code>shot_name</code> and <code>first_frame</code> make a script readable to the next person, who is often you, six months later.</p>",
+    "sheet": [
+      ["name = value", "Store a value under a name"],
+      ["print(name)", "Show the value"],
+      ["print(\"a\", name, 3)", "Show several values, with spaces between"],
+      ["name = name + 1", "Work out the right side, then store it back"],
+      ["x, y = 1, 2", "Store two values at once"],
+      ["# a comment", "Python ignores everything after #"],
+      ["shot_name", "Style: lower case words joined with _ (snake_case)"]
+    ]
+  },
+  "practice": {
+    "ex": [
+      {
+        "lv": "Easy",
+        "t": "Store and print",
+        "task": "Make a variable <code>shot</code> holding <code>\"sh020\"</code>, then print it.",
+        "starter": "# make the variable here\n",
+        "checks": [
+          ["Make <code>shot</code> hold \"sh020\"", "vars.shot?.v === 'sh020'"],
+          ["Print it", "lines.includes('sh020')"]
+        ],
+        "hint": "<code>shot = \"sh020\"</code>, then <code>print(shot)</code>.",
+        "sol": "shot = \"sh020\"\nprint(shot)"
+      },
+      {
+        "lv": "Medium",
+        "t": "Change a variable",
+        "task": "Start <code>version</code> at <code>1</code>, print it, then set it to <code>2</code> using <code>version + 1</code>, and print it again.",
+        "starter": "version = 1\n",
+        "checks": [
+          ["Print 1, then 2", "lines.join(',') === '1,2'"],
+          ["Use version + 1", "/version\\s*=\\s*version\\s*\\+\\s*1|version\\s*\\+=\\s*1/.test(code)"]
+        ],
+        "hint": "<code>version = version + 1</code> works out the right side first.",
+        "sol": "version = 1\nprint(version)\nversion = version + 1\nprint(version)"
+      },
+      {
+        "lv": "Hard",
+        "t": "Swap two values",
+        "task": "<code>a</code> is <code>\"comp\"</code> and <code>b</code> is <code>\"fx\"</code>. Swap them so <code>a</code> holds <code>\"fx\"</code> and <code>b</code> holds <code>\"comp\"</code>, then print both.",
+        "starter": "a = \"comp\"\nb = \"fx\"\n# swap them here\n\nprint(a, b)\n",
+        "checks": [
+          ["a is now \"fx\"", "vars.a?.v === 'fx'"],
+          ["b is now \"comp\"", "vars.b?.v === 'comp'"],
+          ["Print fx comp", "lines.includes('fx comp')"],
+          ["Don't just type the text again", "!/a\\s*=\\s*[\"']fx/.test(code)"]
+        ],
+        "hint": "Python can swap in one line: <code>a, b = b, a</code>. Or use a third variable to hold one value for a moment.",
+        "sol": "a = \"comp\"\nb = \"fx\"\na, b = b, a\nprint(a, b)"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "What does this print?",
+        "code": "x = 5\nx = x + 2\nprint(x)",
+        "o": ["<code>5</code>", "<code>7</code>", "<code>x + 2</code>", "An error"],
+        "a": 1,
+        "why": "The right side <code>5 + 2</code> is worked out first, then stored back in <code>x</code>."
+      },
+      {
+        "q": "Which is a valid variable name?",
+        "o": ["<code>2nd_shot</code>", "<code>shot name</code>", "<code>shot_2</code>", "<code>shot-2</code>"],
+        "a": 2,
+        "why": "Names can contain letters, digits and underscores, but cannot start with a digit or contain spaces or dashes."
+      },
+      {
+        "q": "What does <code>print(\"city\")</code> show if <code>city = \"Pune\"</code>?",
+        "o": ["<code>Pune</code>", "<code>city</code>", "<code>\"city\"</code>", "An error"],
+        "a": 1,
+        "why": "In quotes it is just the text city. Without quotes, <code>print(city)</code> would show Pune."
+      },
+      {
+        "q": "You get <code>NameError: name 'Shot' is not defined</code>, but you made <code>shot</code>. Why?",
+        "o": ["Python is case-sensitive", "You need quotes around it", "print is broken", "Variables must be in capitals"],
+        "a": 0,
+        "why": "<code>Shot</code> and <code>shot</code> are different names."
+      }
+    ]
+  }
+}

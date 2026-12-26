@@ -1,0 +1,47 @@
+{
+  "id": "l1-2",
+  "title": "Numbers and maths",
+  "sub": "Python is a very fast calculator. Do maths and keep the answer in a variable.",
+  "see": {
+    "title": "Numbers go in, an answer comes out",
+    "text": "Numbers don't need quotes. Python works out the maths, then you can keep the answer in a box and print it.",
+    "m": {
+      "chips": ["24", "5"],
+      "label": "fps * seconds",
+      "out": ["120", "frames"]
+    },
+    "points": [
+      "<b>Numbers have no quotes:</b> <code>24</code>, not <code>\"24\"</code>",
+      "<b>Maths signs:</b> <code>+</code> add, <code>-</code> subtract, <code>*</code> multiply, <code>/</code> divide",
+      "<b>Keep the answer</b> in a variable, then print it"
+    ]
+  },
+  "play": {
+    "title": "Try different numbers and signs",
+    "text": "Change the numbers or the maths sign, then press Run to watch Python work it out.",
+    "inputs": [
+      { "k": "a", "label": "Frames per second", "v": "24", "mode": "decimal" },
+      { "k": "b", "label": "Seconds", "v": "5", "mode": "decimal" },
+      { "k": "op", "label": "Maths sign", "v": "*", "opts": ["*", "+", "-", "/"] }
+    ],
+    "nodes": [
+      { "h": "Numbers", "tag": "input", "ins": ["a", "b"] },
+      { "h": "Maths", "tag": "action", "ins": ["op"] },
+      { "h": "Variable", "tag": "box", "idle": "total = ?" },
+      { "h": "Screen", "tag": "output" }
+    ]
+  },
+  "write": {
+    "title": "Your turn: count the frames",
+    "file": "frames.py",
+    "starter": "# A shot plays at 24 frames per second for 8 seconds\nfps = 24\nseconds = 8\n\n# Work out frames, then print it\n",
+    "task": "Make a variable called <code>frames</code> that multiplies <code>fps</code> by <code>seconds</code>, then print it.",
+    "checks": [
+      ["Keep <code>fps</code> and <code>seconds</code> as numbers", "['int', 'float'].includes(vars.fps?.t) && ['int', 'float'].includes(vars.seconds?.t)"],
+      ["Make <code>frames</code> equal to <code>fps * seconds</code>", "vars.frames && vars.fps && vars.seconds && Number(vars.frames.v) === vars.fps.v * vars.seconds.v"],
+      ["Print the number of frames", "vars.frames && printed.split('\\n').some(x => x.includes(String(vars.frames.v)))"]
+    ],
+    "hint": "Multiply with a star: <code>frames = fps * seconds</code>, then <code>print(frames)</code>.",
+    "win": "192 frames. You just did the same maths every editor and compositor does daily."
+  }
+}

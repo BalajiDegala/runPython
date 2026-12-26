@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson - RUN: Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/shared.css">
+<link rel="stylesheet" href="/css/lesson.css">
+</head>
+<body>
+<nav></nav>
+
+<section class="band" id="lesson">
+  <div class="wrap">
+    <div class="lnav">
+      <a class="btn" href="/course"><span class="lbl-l">Back to the map</span><span class="lbl-s">Map</span></a>
+      <span class="spacer"></span>
+      <a class="btn" id="prevL" href="#" aria-label="Previous topic">&larr; <span class="hide-s">Previous</span></a>
+      <a class="btn" id="nextL" href="#" aria-label="Next topic"><span id="nextT">Next</span> &rarr;</a>
+    </div>
+    <div class="lhead">
+      <div>
+        <div class="crumb" id="lCrumb">Zero · 1 of 7</div>
+        <h2 id="lTitle">Loading...</h2>
+        <p class="sub" id="lSub"></p>
+      </div>
+      <div class="mono" id="prog" style="color:var(--mute)">0 of 4 steps done</div>
+    </div>
+    <div class="soon" id="soon" hidden>
+      <h3>This page is being written</h3>
+      <p id="soonText"></p>
+      <div class="next" style="justify-content:flex-start">
+        <a class="btn go" href="/lesson/l1-1">Open the first page</a>
+        <a class="btn" href="/course">Back to the map</a>
+      </div>
+    </div>
+    <div id="lbody">
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" aria-selected="true" data-p="0" id="t0"><span class="num">1.&nbsp;</span>See<span class="lbl-l"> it</span></button>
+        <button role="tab" aria-selected="false" data-p="1" id="t1"><span class="num">2.&nbsp;</span>Play<span class="lbl-l"> with it</span></button>
+        <button role="tab" aria-selected="false" data-p="2" id="t2"><span class="num">3.&nbsp;</span>Read<span class="lbl-l"> it</span></button>
+        <button role="tab" aria-selected="false" data-p="3" id="t3"><span class="num">4.&nbsp;</span>Write<span class="lbl-l"> it</span></button>
+        <button role="tab" aria-selected="false" data-p="4" id="t4" class="tdeep" hidden><span class="num">+&nbsp;</span><span class="lbl-l">Go deeper</span><span class="lbl-s">More</span></button>
+        <button role="tab" aria-selected="false" data-p="5" id="tnote" class="tdeep tx" hidden><span class="num">≡&nbsp;</span>Notes</button>
+        <button role="tab" aria-selected="false" data-p="6" id="tprac" class="tdeep tx" hidden><span class="num">✓&nbsp;</span><span class="lbl-l">Practice</span><span class="lbl-s">Practice</span></button>
+      </div>
+      <div class="pane on" role="tabpanel" id="p0" aria-labelledby="t0"></div>
+      <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1"></div>
+      <div class="pane" role="tabpanel" id="p2" aria-labelledby="t2"></div>
+      <div class="pane" role="tabpanel" id="p3" aria-labelledby="t3"></div>
+      <div class="pane" role="tabpanel" id="p4" aria-labelledby="t4"></div>
+      <div class="pane" role="tabpanel" id="pnote" aria-labelledby="tnote"></div>
+      <div class="pane" role="tabpanel" id="pprac" aria-labelledby="tprac"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:32px">
+  <a class="logo" href="/"><i></i>RUN</a>
+  <span>Ramana load ethali ra · Read · Upgrade · Navigate</span>
+</footer>
+
+<script>
+// During transition: redirect to main app with hash routing
+(function() {
+  const pathParts = location.pathname.split('/');
+  const lessonId = pathParts[pathParts.length - 1] || 'l1-1';
+  location.replace('/#' + lessonId);
+})();
+</script>
+</body>
+</html>

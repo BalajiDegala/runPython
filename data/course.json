@@ -1,0 +1,92 @@
+{
+  "levels": [
+    {
+      "name": "Zero",
+      "description": "Your first lines of code",
+      "lessons": [
+        "Boxes with names",
+        "Numbers and maths",
+        "Working with text",
+        ["Text tools: slicing and methods", "l1-3b"],
+        "Asking the user",
+        "Mixing text and numbers",
+        "Project: a greeting card"
+      ]
+    },
+    {
+      "name": "Foundations",
+      "description": "Decisions, repetition and collections",
+      "lessons": [
+        "Making decisions with if",
+        "Repeating with for loops",
+        "While loops",
+        "Lists",
+        ["List methods and slicing", "l2-4b"],
+        "Dictionaries",
+        "Tuples and sets",
+        ["Mutable and immutable", "l2-6b"],
+        "Project: a to-do list"
+      ]
+    },
+    {
+      "name": "Building blocks",
+      "description": "Organise code and handle problems",
+      "lessons": [
+        "Functions",
+        "Returning values",
+        "Scope",
+        "Modules and imports",
+        "Errors and try/except",
+        "Reading and writing files",
+        "Project: a file organiser"
+      ]
+    },
+    {
+      "name": "Thinking like a developer",
+      "description": "Write code that lasts",
+      "lessons": [
+        "Classes and objects",
+        "Methods and attributes",
+        ["Inheritance", "l4-2b"],
+        ["Encapsulation", "l4-2c"],
+        ["Polymorphism", "l4-2d"],
+        ["Abstraction", "l4-2e"],
+        "Comprehensions",
+        "Debugging",
+        "Testing basics",
+        "Virtual environments and pip",
+        "Project: a text adventure"
+      ]
+    },
+    {
+      "name": "Pipeline Python",
+      "description": "The tools studios use every day",
+      "lessons": [
+        "Paths with os and pathlib",
+        "Regular expressions",
+        "JSON and YAML",
+        "Command-line tools with argparse",
+        "Logging",
+        "Running programs with subprocess",
+        "Dates and times",
+        "Project: a missing-frames checker"
+      ]
+    },
+    {
+      "name": "VFX Python",
+      "description": "Python inside the VFX pipeline",
+      "lessons": [
+        "Images with OpenImageIO",
+        "EXR files",
+        "Colour with OpenColorIO",
+        "USD basics",
+        "Tool UIs with PySide",
+        "Maya Python",
+        "Houdini Python",
+        "Nuke Python",
+        "Production tracking APIs",
+        "Project: a shot publish tool"
+      ]
+    }
+  ]
+}

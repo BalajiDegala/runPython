@@ -519,6 +519,21 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;fl
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+// ===== Multi-page route handler (new paths redirect to hash for backward compatibility) =====
+(function() {
+  const path = location.pathname;
+  // Handle /lesson/:id -> /#id
+  if (path.startsWith('/lesson/')) {
+    const id = path.split('/')[2];
+    if (id) { location.replace('/#' + id); return; }
+  }
+  // Handle /course -> /#course
+  if (path === '/course') { location.replace('/#course'); return; }
+  // Handle /progress -> /#me
+  if (path === '/progress') { location.replace('/#me'); return; }
+})();
+</script>
+<script>
 {
 const $ = id => document.getElementById(id);
 const store = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch(e){ return d } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch(e){} try { globalThis.__runSync && globalThis.__runSync(k) } catch(e){} } };
