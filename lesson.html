@@ -10,7 +10,22 @@
 <link rel="stylesheet" href="/css/lesson.css">
 </head>
 <body>
-<nav></nav>
+<nav>
+  <a class="logo" href="/"><i></i>RUN<small>Read · Upgrade · Navigate</small></a>
+  <div class="links">
+    <a href="/course">Explore</a>
+    <a href="/progress" class="acct" id="acctBtn" aria-label="My progress">
+      <span class="acct-i" id="acctI">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>
+        </svg>
+      </span>
+      <span class="acct-t">My progress</span>
+    </a>
+    <a class="btn go" href="/lesson/l1-1" style="min-height:40px;padding:0 16px">Jump in</a>
+  </div>
+</nav>
 
 <section class="band" id="lesson">
   <div class="wrap">
@@ -22,37 +37,20 @@
     </div>
     <div class="lhead">
       <div>
-        <div class="crumb" id="lCrumb">Zero · 1 of 7</div>
-        <h2 id="lTitle">Loading...</h2>
+        <div class="crumb" id="lCrumb">Loading...</div>
+        <h2 id="lTitle">Loading lesson...</h2>
         <p class="sub" id="lSub"></p>
       </div>
-      <div class="mono" id="prog" style="color:var(--mute)">0 of 4 steps done</div>
+      <div class="mono" id="prog" style="color:var(--mute)"></div>
     </div>
-    <div class="soon" id="soon" hidden>
-      <h3>This page is being written</h3>
-      <p id="soonText"></p>
-      <div class="next" style="justify-content:flex-start">
-        <a class="btn go" href="/lesson/l1-1">Open the first page</a>
-        <a class="btn" href="/course">Back to the map</a>
+    <div class="pane on" id="loading" style="margin-top:24px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <svg width="24" height="24" viewBox="0 0 24 24" style="animation:spin 1s linear infinite">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="var(--line)" stroke-width="3"/>
+          <path d="M12 2a10 10 0 0 1 10 10" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span>Loading interactive lesson...</span>
       </div>
-    </div>
-    <div id="lbody">
-      <div class="tabs" role="tablist" id="tabs">
-        <button role="tab" aria-selected="true" data-p="0" id="t0"><span class="num">1.&nbsp;</span>See<span class="lbl-l"> it</span></button>
-        <button role="tab" aria-selected="false" data-p="1" id="t1"><span class="num">2.&nbsp;</span>Play<span class="lbl-l"> with it</span></button>
-        <button role="tab" aria-selected="false" data-p="2" id="t2"><span class="num">3.&nbsp;</span>Read<span class="lbl-l"> it</span></button>
-        <button role="tab" aria-selected="false" data-p="3" id="t3"><span class="num">4.&nbsp;</span>Write<span class="lbl-l"> it</span></button>
-        <button role="tab" aria-selected="false" data-p="4" id="t4" class="tdeep" hidden><span class="num">+&nbsp;</span><span class="lbl-l">Go deeper</span><span class="lbl-s">More</span></button>
-        <button role="tab" aria-selected="false" data-p="5" id="tnote" class="tdeep tx" hidden><span class="num">≡&nbsp;</span>Notes</button>
-        <button role="tab" aria-selected="false" data-p="6" id="tprac" class="tdeep tx" hidden><span class="num">✓&nbsp;</span><span class="lbl-l">Practice</span><span class="lbl-s">Practice</span></button>
-      </div>
-      <div class="pane on" role="tabpanel" id="p0" aria-labelledby="t0"></div>
-      <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1"></div>
-      <div class="pane" role="tabpanel" id="p2" aria-labelledby="t2"></div>
-      <div class="pane" role="tabpanel" id="p3" aria-labelledby="t3"></div>
-      <div class="pane" role="tabpanel" id="p4" aria-labelledby="t4"></div>
-      <div class="pane" role="tabpanel" id="pnote" aria-labelledby="tnote"></div>
-      <div class="pane" role="tabpanel" id="pprac" aria-labelledby="tprac"></div>
     </div>
   </div>
 </section>
@@ -62,12 +60,59 @@
   <span>Ramana load ethali ra · Read · Upgrade · Navigate</span>
 </footer>
 
+<style>
+@keyframes spin { to { transform: rotate(360deg) } }
+</style>
+
+<script src="/js/shared.js"></script>
 <script>
-// During transition: redirect to main app with hash routing
-(function() {
+(async function() {
+  // Get lesson ID from URL
   const pathParts = location.pathname.split('/');
   const lessonId = pathParts[pathParts.length - 1] || 'l1-1';
-  location.replace('/#' + lessonId);
+
+  // Load course data
+  const data = await loadCourseData();
+  const all = allLessons;
+
+  // Find current lesson
+  const lessonIdx = all.findIndex(x => x.id === lessonId);
+  const L = all[lessonIdx];
+
+  if (!L) {
+    location.href = '/course';
+    return;
+  }
+
+  // Update page title and header
+  document.title = `${L.t} - RUN: Python`;
+  $('lCrumb').textContent = `Part ${L.lv + 1} · ${L.lvName} · ${L.n} of ${L.total}`;
+  $('lTitle').textContent = L.t;
+  $('lSub').textContent = `Part of ${L.lvName}: ${data.levels[L.lv].description.toLowerCase()}.`;
+
+  // Update progress
+  const done = doneOf(L.id);
+  $('prog').textContent = `${done.length} of 4 steps done`;
+
+  // Update navigation
+  const prev = all[lessonIdx - 1];
+  const next = all[lessonIdx + 1];
+  $('prevL').href = prev ? `/lesson/${prev.id}` : '#';
+  $('prevL').setAttribute('aria-disabled', !prev);
+  $('nextL').href = next ? `/lesson/${next.id}` : '#';
+  $('nextL').setAttribute('aria-disabled', !next);
+  $('nextT').textContent = next ? `Next: ${next.t}` : 'Next';
+
+  // Store last visited lesson
+  store.set('run.last', L.id);
+
+  // Start auth
+  ME.start();
+
+  // Redirect to main app after a brief delay to show loading state
+  setTimeout(() => {
+    location.replace('/#' + lessonId);
+  }, 300);
 })();
 </script>
 </body>
